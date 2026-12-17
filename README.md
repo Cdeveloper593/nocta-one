@@ -62,7 +62,7 @@ One product, six chapters, one fixed stage:
 | Hero | HEAR behind the headphones, one sentence, one action. |
 | Hear nothing | The signature. A noise-cancelling switch drives a waveform that is drawn behind the product and goes flat as it passes through the cup. The ring light follows the switch. |
 | Hear everything | The cup comes apart into cushion, driver, magnet, cancelling board, shell and touch plate, each with a label that follows its named part. |
-| Hear longer | The ring light fills like a battery gauge while 60 counts up. |
+| Hear longer | The big figure counts up from 00 to 60 (always two digits, 1.4 seconds, eased) when it scrolls into view. It runs once per entry: it starts when 60% of the figure is on screen and re-arms only after the figure has left the screen completely, so scroll wiggles never restart it. With reduced motion it shows 60 at once. The ring light fills like a battery gauge as you scroll, separately from the count. |
 | Hear your way | Three finishes (Glacier, Abyss, Tide). The materials and the ground colour tween. |
 | Hear first | Spec table, price, pre-order. The button says honestly that there is nothing to buy. |
 
@@ -73,6 +73,7 @@ Drag the product to turn it. It follows the pointer one to one, resists past abo
 - **Stack:** Vite, three.js, plain JS and CSS. No framework. Fonts are self-hosted (Archivo variable at 125% width and weight 900 for display, Hanken Grotesk for text). Nothing loads from a CDN.
 - **Scroll model:** the page is six tall sections, each with a sticky copy layer. `src/main.js` turns scroll into one chapter number (integer = chapter, fraction = progress), and every other part (pose, explode, ring, ground colour, giant word) is a function of it. Scroll is damped; reduced motion maps it directly.
 - **Layout:** `src/poses.js` holds the product pose per chapter, with separate phone values. `src/giant.js` fits the words to the container. `src/callouts.js` projects part anchors from 3D to the screen.
+- **Phone fit:** on portrait screens the copy block is anchored to the bottom and its height varies with the screen and the pre-order note, so the designed pose can land on it. `main.js` measures where each chapter's copy starts and passes the room above it to `Stage.fitToZone` (`src/scene/stage.js`), which shrinks and raises the model only when the designed pose would overlap (never below 40% of its size, and a pose that already clears is left exactly as designed). Desktop and landscape do not use it. On screens shorter than 760px the order chapter's table is tightened in `main.css` to leave the model more room.
 - **Colour:** OKLCH tokens in `src/styles/tokens.css`. The three finishes are read from CSS custom properties.
 
 ```
@@ -92,6 +93,7 @@ render/
   proof/              poster-gpu-proof.json (the accepted Colab T4 final), colab-run-1-BLACK-gpu-proof.json (rejected), the CPU rehearsal and the preview proof
   make_kits.mjs       regenerates both kits from the two Blender scripts
 scripts/audit-glb.mjs
+scripts/test-count.mjs       checks the count-up maths (node scripts/test-count.mjs)
 scripts/install-poster.mjs   installs a final poster only after a GPU proof and a pixel check
 plans/                motion audit and plans (improve-animations)
 src/
@@ -100,6 +102,7 @@ src/
   giant.js            the HEAR lockup and changing word
   waves.js            the noise-cancelling waveform
   callouts.js         labels that follow parts of the exploded cup
+  count.js            the 00 to 60 count-up maths (ease, two digits)
   scene/              stage, headphones (GLB loader), environment
   styles/             tokens, base, main
 ```
@@ -124,7 +127,7 @@ GPU proof: `render/proof/poster-gpu-proof.json`, written by `poster.py` on the C
 
 `scripts/install-poster.mjs` accepted it and measured the JPEG again in a separate Blender run: the same numbers (mean 36.201, p99 240.24, lit 0.5533). The file is 586,652 bytes. The reviewed CPU preview measures mean 36.6 and p99 240.45, so the final and the preview have the same look.
 
-One gap in the evidence: the `nvidia-smi.txt` table that the notebook also writes was not in the folder that was handed over, so it is not in `render/proof/`. The GPU device list inside the proof JSON is the only GPU proof on file.
+The `nvidia-smi` table the notebook writes first is on file too, `render/proof/nvidia-smi.txt` (taken at 15:38:49 UTC, before the render): driver 580.82.07, CUDA 13.0, one Tesla T4 with 15,360 MiB, idle. It shows the card that was attached; the device list in the proof JSON is what shows Cycles used it.
 
 **Run 1, Google Colab T4 (the earlier `poster.py`): rejected, the frame was black.** The proof is genuine (Tesla T4, Cycles GPU, OptiX, 768 samples, 3840 x 2160, 79.5 s, `render/proof/colab-run-1-BLACK-gpu-proof.json`), but the JPEG measured mean 0.002 and max 1 out of 255, while the CPU preview of the same scene is silver headphones on deep blue (mean 36.6, max 255). That frame was never installed. It is the reason this section has a pixel check.
 

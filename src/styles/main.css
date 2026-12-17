@@ -107,7 +107,7 @@ main { position: relative; z-index: var(--z-raised); pointer-events: none; }
 .specs td { color: var(--color-ink); }
 .specs tr:last-child :is(th, td) { border-bottom: 1px solid var(--color-rule); }
 .buy { display: flex; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
-.price { margin: 0; font-variant-numeric: tabular-nums; color: var(--color-ink); font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: var(--text-3xl); line-height: 1; }
+.price { margin: 0; font-variant-numeric: tabular-nums; color: var(--color-ink); font-family: var(--font-display); font-weight: 900; font-stretch: 125%; font-size: var(--price-size, var(--text-3xl)); line-height: 1; }
 .buy__note { min-height: 1lh; color: var(--color-ink-2); font-size: var(--text-md); }
 
 /* ---- callouts on the exploded view */
@@ -148,6 +148,14 @@ html:not(.is-loading) .loader { opacity: 0; visibility: hidden; }
 .is-portrait .copy { top: auto; bottom: calc(var(--lockup, 34svh) + var(--space-lg)); }
 .is-portrait .copy--hero { bottom: calc(var(--space-xl) + var(--inset-b)); }
 .is-portrait .copy--order { top: auto; }
+/* Short portrait phones: the order chapter is the tallest copy block, so it eats the room
+   the headphones ride in. Tighten its table, price and gaps; stage.js fits the model to
+   whatever space is left above the block. Desktop and landscape never match .is-portrait. */
+@media (max-height: 760px) {
+  .is-portrait .copy--order { --price-size: var(--text-2xl); gap: var(--space-sm); bottom: calc(var(--lockup, 34svh) + var(--space-md)); }
+  .is-portrait .copy--order .specs { font-size: var(--text-sm); }
+  .is-portrait .copy--order .specs :is(th, td) { padding-block: var(--space-2xs); }
+}
 @media (max-width: 40rem) {
   .specs th, .specs td { padding-block: var(--space-xs); }
   .specs th { width: 6.25rem; }

@@ -30,6 +30,7 @@ export class Stage {
     this.pivot = new THREE.Group();
     this.scene.add(this.pivot);
 
+    this.parts = null; // meshes whose bounding boxes give the on-screen silhouette
     this.size = { w: 1, h: 1 };
     this.v = new THREE.Vector3();
     this.fit = 1;
@@ -62,7 +63,53 @@ export class Stage {
     this.hp.setRing(pose.fill, pose.ring);
     this.hp.update(dt);
     this.camera.position.z = CAM_Z + (pose.camZ || 0);
+    if (pose.zone) this.fitToZone(pose.zone);
     this.renderer.render(this.scene, this.camera);
+  }
+
+  /** Top and bottom of the model on screen, in CSS pixels, from the bounding boxes of its meshes. */
+  silhouette() {
+    if (!this.parts) {
+      this.parts = [];
+      this.hp.root.traverse((o) => {
+        if (!o.isMesh) return;
+        if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+        this.parts.push(o);
+      });
+    }
+    this.pivot.updateMatrixWorld(true);
+    let top = Infinity;
+    let bottom = -Infinity;
+    for (const o of this.parts) {
+      if (!o.visible) continue;
+      const { min, max } = o.geometry.boundingBox;
+      for (let i = 0; i < 8; i++) {
+        this.v.set(i & 1 ? max.x : min.x, i & 2 ? max.y : min.y, i & 4 ? max.z : min.z).applyMatrix4(o.matrixWorld).project(this.camera);
+        const y = (-this.v.y * 0.5 + 0.5) * this.size.h;
+        if (y < top) top = y;
+        if (y > bottom) bottom = y;
+      }
+    }
+    return { top, bottom };
+  }
+
+  /**
+   * Keeps the model clear of the copy under it (phones). zone = { top, bottom } in CSS pixels: the model must
+   * end above zone.bottom. A pose that already clears it is left exactly as designed. Otherwise the model is
+   * shrunk to fit the room (never below minScale of its designed height) and stood on zone.bottom.
+   */
+  fitToZone({ top, bottom, minScale = 0.4 }) {
+    this.camera.updateMatrixWorld();
+    const designed = this.silhouette();
+    if (designed.bottom <= bottom) return;
+    const h0 = designed.bottom - designed.top;
+    const h = Math.min(h0, Math.max(bottom - top, h0 * minScale));
+    this.pivot.scale.multiplyScalar(h / h0);
+    // Pixels to world units at the model's depth, then two passes so perspective cannot leave a residue.
+    const perPx = (2 * (this.camera.position.z - this.pivot.position.z) * Math.tan((this.camera.fov * Math.PI) / 360)) / this.size.h;
+    for (let k = 0; k < 2; k++) {
+      this.pivot.position.y += (this.silhouette().bottom - bottom) * perPx; // lower on screen than the zone: raise it
+    }
   }
 
   /** CSS-pixel position of a 3D anchor. */

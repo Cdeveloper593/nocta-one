@@ -6,6 +6,7 @@ import { Giant } from './giant.js';
 import { Waves } from './waves.js';
 import { Callouts } from './callouts.js';
 import { blend, poseAt } from './poses.js';
+import { COUNT_MS, countText } from './count.js';
 import { clamp, lerp, smooth, damp, token, rgb, hex, mixRgb, css } from './lib/util.js';
 
 const root = document.documentElement;
@@ -47,6 +48,8 @@ let vh = 1;
 let dpr = 1;
 let lx = 1;
 let portrait = false;
+let zoneTop = 0; // phones: the model must stay below the header
+let copyTops = []; // phones: where each chapter's copy block starts on screen while it is pinned
 
 function measure() {
   vw = window.innerWidth;
@@ -59,6 +62,9 @@ function measure() {
   tops = chapters.map((el) => el.getBoundingClientRect().top + sy);
   heights = chapters.map((el) => el.offsetHeight);
   holds = heights.map((h) => clamp((h - vh) / h, 0, 0.95));
+  zoneTop = ($('.bar')?.getBoundingClientRect().bottom ?? 0) + 6;
+  // .copy is absolutely placed inside the pinned layer, which fills the viewport while pinned.
+  copyTops = chapters.map((el) => el.querySelector('.copy')?.offsetTop ?? vh);
 }
 
 function chapterAt(y) {
@@ -118,7 +124,12 @@ async function boot() {
     resizeTimer = setTimeout(layout, 120);
   });
   // Fonts or late layout can shift chapter heights.
-  if ('ResizeObserver' in window) new ResizeObserver(() => measure()).observe(document.body);
+  if ('ResizeObserver' in window) {
+    const ro = new ResizeObserver(() => measure());
+    ro.observe(document.body);
+    // The copy blocks change height with the viewport, and when a note appears under a button.
+    $$('.copy').forEach((el) => ro.observe(el));
+  }
 
   /* ---- controls */
   let anc = 1;
@@ -154,6 +165,27 @@ async function boot() {
       chooseFinish((i + k + finBtns.length) % finBtns.length, true);
     });
   });
+
+  /* ---- the battery figure counts 00 to 60, once per entry into the chapter.
+     It starts when 60% of the figure is on screen and only re-arms once the figure has left the screen
+     completely, so a wiggle of the scroll wheel never restarts it. Reduced motion keeps the plain 60. */
+  const HOURS = 60;
+  const hours = { state: 'idle', start: 0 }; // idle: not counting, wait: at 00 until seen, run, done: at rest on 60
+  if (!reduced && 'IntersectionObserver' in window) {
+    hoursEl.textContent = countText(0, HOURS);
+    hours.state = 'wait';
+    new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (hours.state === 'wait' && e.intersectionRatio >= 0.6) {
+          hours.state = 'run';
+          hours.start = performance.now();
+        } else if (!e.isIntersecting && hours.state !== 'wait') {
+          hours.state = 'wait';
+          hoursEl.textContent = countText(0, HOURS);
+        }
+      }
+    }, { threshold: [0, 0.6] }).observe(hoursEl.parentElement);
+  }
 
   const pre = $('[data-preorder]');
   const preNote = $('[data-preorder-note]');
@@ -220,7 +252,6 @@ async function boot() {
   let intro = reduced ? 1 : 0;
   let introAt = 0; // wall clock, so a slow first frame cannot stretch the intro
   let wavesOn = false;
-  let hoursShown = '';
 
   function frame(now) {
     const dt = Math.min(0.05, (now - last) / 1000 || 0.016);
@@ -273,6 +304,12 @@ async function boot() {
     pose.explode = explode;
     pose.fill = fill;
     pose.ring = ring;
+    if (portrait) {
+      // Phones: the product stands above the copy block of the chapter it is in, blended like the pose is.
+      const next = Math.min(i + 1, N - 1);
+      const gap = Math.max(16, vh * 0.02);
+      pose.zone = { top: zoneTop, bottom: lerp(copyTops[i], copyTops[next], ci - i) - gap };
+    }
 
     if (stage) {
       stage.render(pose, dt);
@@ -290,12 +327,10 @@ async function boot() {
       callouts.update(stage, explode, calloutFade, vw, i === 2 ? q : 0);
     }
 
-    if (i === 3 || i === 2) {
-      const v = String(Math.round(fill * 60));
-      if (v !== hoursShown) {
-        hoursEl.textContent = i === 2 ? '60' : v;
-        hoursShown = v;
-      }
+    if (hours.state === 'run') {
+      const text = countText(now - hours.start, HOURS);
+      if (text !== hoursEl.textContent) hoursEl.textContent = text;
+      if (now - hours.start >= COUNT_MS) hours.state = 'done';
     }
     spineEl.style.setProperty('--progress', clamp(y / Math.max(1, document.documentElement.scrollHeight - vh)).toFixed(4));
 
@@ -308,7 +343,7 @@ async function boot() {
   requestAnimationFrame(frame);
 
   if (new URLSearchParams(location.search).has('debug')) {
-    window.__nocta = { chapters: () => ({ tops, heights, holds, vh }), stage, snap: () => { sy = window.scrollY; intro = 1; drag.yaw = 0; drag.vel = 0; anc = ancTarget; finGround = finishes[finishIdx].ground.slice(); }, ready: () => ready };
+    window.__nocta = { chapters: () => ({ tops, heights, holds, vh }), stage, hours: () => ({ text: hoursEl.textContent, state: hours.state }), snap: () => { sy = window.scrollY; intro = 1; drag.yaw = 0; drag.vel = 0; anc = ancTarget; finGround = finishes[finishIdx].ground.slice(); }, ready: () => ready };
   }
 }
 
