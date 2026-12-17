@@ -1,0 +1,50 @@
+:root {
+  /* Space, type and motion scale: the scaffold's, tuned for a poster-scale page. */
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
+  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(2.75rem, 5vw + 1rem, 5.25rem);
+  --text-section: clamp(2rem, 2.5vw + 1rem, 3.5rem); --text-title: clamp(1.25rem, 0.75vw + 0.875rem, 1.625rem); --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
+  --color-error: oklch(70% 0.17 27); --color-success: oklch(75% 0.13 150);
+  --container: 1440px; --gutter: 64px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* Colour. One anchor hue, 258 (cold blue). Everything is tinted toward it. */
+  --color-paper: oklch(13% 0.04 262);
+  --color-paper-2: oklch(17% 0.055 262);
+  --color-paper-3: oklch(22% 0.075 261);
+  --color-ink: oklch(95% 0.02 245);
+  --color-ink-2: oklch(86% 0.035 248);
+  --color-muted: oklch(73% 0.05 252);
+  --color-rule: oklch(36% 0.07 260);
+  --color-accent: oklch(76% 0.14 248);
+  --color-accent-ink: oklch(15% 0.04 262);
+  --color-focus: oklch(84% 0.16 248);
+  /* The giant word. A display colour, not the accent. */
+  --color-display: oklch(58% 0.17 262);
+  /* The stage ground, which the scroll moves between. */
+  --ground-night: oklch(13% 0.04 262);
+  --ground-void: oklch(9% 0.03 264);
+  --ground-deep: oklch(19% 0.08 262);
+  --ground-dawn: oklch(23% 0.12 262);
+  /* The light on the cup, 3D only. */
+  --color-ring: oklch(88% 0.12 215);
+
+  /* Three finishes. Shell, trim, leather, band, and the ground behind them. */
+  --glacier-shell: oklch(90% 0.015 240); --glacier-trim: oklch(94% 0.012 240); --glacier-leather: oklch(78% 0.03 245); --glacier-band: oklch(84% 0.025 245); --glacier-ground: oklch(23% 0.07 245);
+  --abyss-shell: oklch(27% 0.03 262); --abyss-trim: oklch(55% 0.04 262); --abyss-leather: oklch(18% 0.03 262); --abyss-band: oklch(22% 0.03 262); --abyss-ground: oklch(10% 0.03 264);
+  --tide-shell: oklch(48% 0.2 262); --tide-trim: oklch(86% 0.03 250); --tide-leather: oklch(30% 0.09 262); --tide-band: oklch(40% 0.18 262); --tide-ground: oklch(23% 0.13 262);
+
+  --font-display: "Archivo Variable", "Archivo", "Arial Black", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk Variable", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-body);
+
+  --radius-card: 4px; --radius-control: 12px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
+  --tracking-display: -0.02em;
+}
+
+/* Higher contrast on request: a stronger hairline and a lighter secondary text. */
+@media (prefers-contrast: more) {
+  :root { --color-rule: oklch(62% 0.08 260); --color-muted: oklch(88% 0.04 250); --color-ink-2: oklch(94% 0.025 248); }
+}

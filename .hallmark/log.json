@@ -1,0 +1,31 @@
+[
+ {
+  "shape": "Night Track (custom: one fixed WebGL stage, six pinned chapters)",
+  "theme": "custom",
+  "axes": "dark/grotesk-heavy/chromatic-blue",
+  "hero": "HEAR at poster scale behind the product, one sentence and one action bottom-left",
+  "nav": "wordmark and one outlined action, no links",
+  "footer": "one quiet band: wordmark, fictional-brand statement, credits",
+  "imagery": "the product built in WebGL, no photographs",
+  "photos": [],
+  "entry": "scroll is the track",
+  "fingerprint": "night-track-hear-webgl-headphones",
+  "sections": [
+   "hero",
+   "silence",
+   "inside",
+   "hours",
+   "finishes",
+   "order",
+   "footer"
+  ],
+  "signature": "noise-cancelling switch drives a waveform that goes flat as it passes through the cup",
+  "waived": [
+   "77",
+   "29"
+  ],
+  "prompt": "NOCTA ONE original 3D product site, cold blue, giant type, scroll-driven WebGL hero product, tagline HEAR",
+  "date": "2026-12-17",
+  "mode": "build"
+ }
+]

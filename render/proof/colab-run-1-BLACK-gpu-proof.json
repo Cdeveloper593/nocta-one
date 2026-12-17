@@ -1,0 +1,35 @@
+{
+  "kind": "final",
+  "output": "poster.jpg",
+  "blender": "5.3.1",
+  "python": "3.13.13",
+  "host": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "engine": "CYCLES",
+  "cycles_device": "GPU",
+  "compute_device_type": "OPTIX",
+  "devices": [
+    {
+      "name": "Tesla T4",
+      "type": "CUDA",
+      "used": false
+    },
+    {
+      "name": "Intel Xeon CPU @ 2.00GHz",
+      "type": "CPU",
+      "used": false
+    },
+    {
+      "name": "Tesla T4",
+      "type": "OPTIX",
+      "used": true
+    }
+  ],
+  "denoiser": "OPTIX",
+  "samples": 768,
+  "resolution": [
+    3840,
+    2160
+  ],
+  "render_seconds": 79.5,
+  "rendered_at_utc": "2026-12-17T15:18:17Z"
+}

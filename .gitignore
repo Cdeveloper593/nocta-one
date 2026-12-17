@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.hallmark/shots/
+*.log
+.DS_Store
+Thumbs.db
+*.blend1

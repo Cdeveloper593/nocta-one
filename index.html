@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>NOCTA ONE, wireless over-ear headphones</title>
+  <meta name="description" content="NOCTA ONE is a fictional pair of wireless over-ear headphones, shown as a 3D product page you scroll through.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#020617">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./src/styles/main.css">
+  <script>document.documentElement.className = 'js is-loading'; setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 7000);</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the content</a>
+
+  <header class="bar">
+    <a class="wordmark" href="#top" aria-label="NOCTA, back to the top">
+      <svg class="wordmark__mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M15.2 3.1A9.2 9.2 0 1 0 20.9 15 7.4 7.4 0 0 1 15.2 3.1Z" fill="currentColor"/>
+      </svg>
+      <span>NOCTA</span>
+    </a>
+    <a class="bar__action" href="#order">Pre-order</a>
+  </header>
+
+  <!-- The stage never scrolls. Everything the visitor scrolls through is driven from here. -->
+  <div class="stage" id="stage">
+    <div class="stage__ground"></div>
+    <!-- Shown only without scripting or WebGL. The final Cycles render, installed by scripts/install-poster.mjs after a GPU proof and a pixel check (render/proof/). -->
+    <img class="stage__poster" src="./poster.jpg" alt="The NOCTA ONE headphones standing on a glossy dark floor, lit cold blue from behind." width="1280" height="720" loading="lazy" decoding="async">
+    <div class="giant" aria-hidden="true">
+      <div class="giant__hear" data-hear><span class="giant__in"><span style="--i:0">H</span><span style="--i:1">E</span><span style="--i:2">A</span><span style="--i:3">R</span></span></div>
+      <div class="giant__words" data-words>
+        <span class="giant__word" data-word>NOTHING</span>
+        <span class="giant__word" data-word>EVERYTHING</span>
+        <span class="giant__word" data-word>LONGER</span>
+        <span class="giant__word" data-word>YOUR WAY</span>
+        <span class="giant__word" data-word>FIRST</span>
+      </div>
+    </div>
+    <canvas class="stage__waves" data-waves aria-hidden="true"></canvas>
+    <canvas class="stage__gl" data-gl role="img" aria-label="An interactive 3D model of the NOCTA ONE headphones. Drag sideways to turn it."></canvas>
+  </div>
+
+  <main id="main">
+    <section class="chapter chapter--hero" id="top" data-chapter style="--len:1" aria-labelledby="h-hero">
+      <div class="pin">
+        <div class="pin__in">
+          <h1 class="chapter__title" id="h-hero">NOCTA ONE: Hear</h1>
+          <div class="copy copy--hero">
+            <p class="lede">Wireless over-ear headphones that quiet the room and keep the music</p>
+            <a class="btn" href="#order">Pre-order NOCTA ONE</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="silence" data-chapter style="--len:1.9" aria-labelledby="h-silence">
+      <div class="pin">
+        <div class="pin__in">
+          <h2 class="chapter__title" id="h-silence">Hear nothing</h2>
+          <div class="copy">
+            <p>Four microphones in each cup listen to the room 48,000 times a second. The chip plays back the opposite, and up to 48 dB of the room is gone before it reaches you.</p>
+            <button class="switch" type="button" role="switch" aria-checked="true" data-anc>
+              <span class="switch__label">Noise cancelling</span>
+              <span class="switch__state" data-anc-state>On</span>
+              <span class="switch__track" aria-hidden="true"><span class="switch__thumb"></span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="inside" data-chapter style="--len:3.2" aria-labelledby="h-inside">
+      <div class="pin">
+        <div class="pin__in">
+          <h2 class="chapter__title" id="h-inside">Hear everything</h2>
+          <div class="copy">
+            <p>A 40 mm beryllium dome on a neodymium ring magnet. Light enough for a cymbal, strong enough for a kick drum.</p>
+          </div>
+          
+        </div>
+        <svg class="callouts__lines" data-lines aria-hidden="true" focusable="false"></svg>
+        <ul class="callouts" data-callouts>
+        <li class="callout" data-anchor="cushion" data-side="bottom" data-d="62" data-dx="-25"><strong>Cushion</strong><span>Memory foam, protein leather</span></li>
+        <li class="callout" data-anchor="driver" data-side="top" data-d="120" data-dx="-105"><strong>Beryllium driver</strong><span>40 mm dome</span></li>
+        <li class="callout" data-anchor="magnet" data-side="bottom" data-d="112" data-dx="10"><strong>Ring magnet</strong><span>Neodymium, copper coil</span></li>
+        <li class="callout" data-anchor="board" data-side="top" data-d="175"><strong>Cancelling board</strong><span>Four microphones</span></li>
+        <li class="callout" data-anchor="shell" data-side="bottom" data-d="58" data-dx="34"><strong>Aluminium shell</strong><span>One piece, anodised</span></li>
+        <li class="callout" data-anchor="plate" data-side="top" data-d="120"><strong>Touch plate</strong><span>Tap, hold, slide</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="chapter" id="hours" data-chapter style="--len:2" aria-labelledby="h-hours">
+      <div class="pin">
+        <div class="pin__in">
+          <h2 class="chapter__title" id="h-hours">Hear longer</h2>
+          <div class="copy">
+            <p class="figure" aria-label="60 hours"><span class="figure__n num" data-hours>60</span><span class="figure__u">hours</span></p>
+            <p>With noise cancelling on. Ten minutes on a USB-C cable adds eight more.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="finishes" data-chapter style="--len:1.9" aria-labelledby="h-finishes">
+      <div class="pin">
+        <div class="pin__in">
+          <h2 class="chapter__title" id="h-finishes">Hear your way</h2>
+          <div class="copy copy--wide">
+            <p>Three finishes on one build: anodised aluminium, protein leather and slow-rebound foam</p>
+            <div class="finishes" role="radiogroup" aria-label="Finish">
+              <button class="finish" type="button" role="radio" aria-checked="true" data-finish="0"><span class="finish__swatch finish__swatch--glacier" aria-hidden="true"></span>Glacier</button>
+              <button class="finish" type="button" role="radio" aria-checked="false" data-finish="1" tabindex="-1"><span class="finish__swatch finish__swatch--abyss" aria-hidden="true"></span>Abyss</button>
+              <button class="finish" type="button" role="radio" aria-checked="false" data-finish="2" tabindex="-1"><span class="finish__swatch finish__swatch--tide" aria-hidden="true"></span>Tide</button>
+            </div>
+            <p class="finish__note" role="status" aria-live="polite" data-finish-note>Silver anodising over frost-grey leather</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="order" data-chapter style="--len:1.7" aria-labelledby="h-order">
+      <div class="pin">
+        <div class="pin__in">
+          <h2 class="chapter__title" id="h-order">Hear first</h2>
+          <div class="copy copy--order">
+            <table class="specs">
+              <caption class="visually-hidden">NOCTA ONE specifications</caption>
+              <tbody>
+                <tr><th scope="row">Driver</th><td>40 mm beryllium dome</td></tr>
+                <tr><th scope="row">Cancelling</th><td>Up to 48 dB, eight microphones</td></tr>
+                <tr><th scope="row">Battery</th><td>60 hours, 10 minutes adds 8</td></tr>
+                <tr><th scope="row">Weight</th><td>262 g</td></tr>
+                <tr><th scope="row">Wireless</th><td>Bluetooth 6, three devices</td></tr>
+              </tbody>
+            </table>
+            <div class="buy">
+              <p class="price"><span class="num">$449</span></p>
+              <button class="btn" type="button" data-preorder>Pre-order NOCTA ONE</button>
+            </div>
+            <p class="buy__note" role="status" aria-live="polite" data-preorder-note></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__in">
+      <a class="wordmark" href="#top" aria-label="NOCTA, back to the top">
+        <svg class="wordmark__mark" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M15.2 3.1A9.2 9.2 0 1 0 20.9 15 7.4 7.4 0 0 1 15.2 3.1Z" fill="currentColor"/></svg>
+        <span>NOCTA</span>
+      </a>
+      <p>NOCTA is a fictional brand and NOCTA ONE is a design study. Nothing on this page is for sale.</p>
+      <p>Built with three.js, set in Archivo and Hanken Grotesk</p>
+    </div>
+  </footer>
+
+  <div class="spine" aria-hidden="true"><i data-spine></i></div>
+  <div class="loader" data-loader aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><path d="M15.2 3.1A9.2 9.2 0 1 0 20.9 15 7.4 7.4 0 0 1 15.2 3.1Z" fill="currentColor"/></svg>
+    <i></i>
+  </div>
+  <noscript><style>.loader{display:none}</style></noscript>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+

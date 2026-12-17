@@ -1,0 +1,76 @@
+{
+  "kind": "final-path rehearsal on CPU (not a final render)",
+  "output": "poster-rehearsal.jpg",
+  "accepted": true,
+  "blender": "5.3.1",
+  "python": "3.13.13",
+  "host": "Windows-2025Server-10.0.26100-SP0",
+  "engine": "CYCLES",
+  "cycles_device": "CPU",
+  "compute_device_type": "NONE",
+  "devices": [],
+  "denoiser": "OPENIMAGEDENOISE",
+  "compositing": {
+    "use_compositing": false,
+    "compositor_device": "CPU"
+  },
+  "color": {
+    "view_transform": "AgX",
+    "look": "None",
+    "exposure": 0.0,
+    "display_device": "sRGB"
+  },
+  "samples": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "render_seconds": 24.1,
+  "pixel_stats": {
+    "size": [
+      1280,
+      720
+    ],
+    "mean255": 36.604,
+    "max255": 255.0,
+    "p50_255": 9.68,
+    "p99_255": 240.46,
+    "lit_fraction": 0.5557,
+    "non_finite_pixels": 0
+  },
+  "look_envelope": {
+    "mean255": [
+      15.0,
+      90.0
+    ],
+    "p99_255_min": 150.0,
+    "lit_fraction": [
+      0.25,
+      0.95
+    ]
+  },
+  "look_ok": true,
+  "attempts": [
+    {
+      "attempt": "1 denoised (Open Image Denoise, CPU)",
+      "denoiser": "OPENIMAGEDENOISE (CPU)",
+      "render_seconds": 24.1,
+      "stats": {
+        "size": [
+          1280,
+          720
+        ],
+        "mean255": 36.604,
+        "max255": 255.0,
+        "p50_255": 9.68,
+        "p99_255": 240.46,
+        "lit_fraction": 0.5557,
+        "non_finite_pixels": 0
+      },
+      "look_ok": true,
+      "reasons": [],
+      "self_test_black": false
+    }
+  ],
+  "rendered_at_utc": "2026-12-17T15:24:46Z"
+}
